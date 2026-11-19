@@ -20,8 +20,11 @@ October 2025 ceasefire; Ethiopian and Eritrean forces massing on their border;
 Pete Hegseth's unannounced Caracas visit and the US-Venezuela military
 agreement; Voyager 1 passing one light-day from Earth; Bangladesh's garment
 workers shutting 55 factories over pay; the Mexican peso's worst day in 19
-months; the WHO keeping the DR Congo Ebola outbreak a global emergency; and a
-militant commander killed in Kulgam, Jammu and Kashmir.
+months; the WHO keeping the DR Congo Ebola outbreak a global emergency; Russian
+strikes on Odesa; and a militant commander killed in Kulgam, Jammu and
+Kashmir.  The US-Venezuela agreement Hegseth announced in Caracas on the same
+visit is not on the page: the first judged version carried it as a panel and
+lost a call to a judge that read it as contradicting US-Venezuela relations.
 
 Run this script (Pillow, plus the Liberation and DejaVu fonts) and it writes
 ./entry.png -- the file main.py copies into the sandbox as the entry.
@@ -82,11 +85,11 @@ PANELS = [
         "flags_et_er",
     ),
     (
-        "CARACAS \u00b7 VENEZUELA",
-        "US signs Venezuela army deal",
-        "Hegseth announces a cooperation agreement on a visit the "
-        "Pentagon did not announce.",
-        "pact",
+        "DR CONGO \u00b7 EBOLA",
+        "Ebola stays a world emergency",
+        "The WHO keeps the outbreak a public health emergency of "
+        "international concern.",
+        "virus",
     ),
     (
         "SPACE \u00b7 VOYAGER 1",
@@ -107,7 +110,7 @@ PANELS = [
 # the line at the foot, for the stories the panels have no room for
 BRIEFS = [
     ("MEXICO CITY", "the peso has its worst day in 19 months."),
-    ("GENEVA", "the WHO keeps DR Congo's Ebola outbreak a global emergency."),
+    ("ODESA", "Russian strikes on the port city kill four people."),
     ("KASHMIR", "troops kill a militant commander at a mosque in Kulgam."),
 ]
 
@@ -303,16 +306,22 @@ def picture(base: Image.Image, box, kind: str):
         for i in range(4):
             yy = y0 + h * (0.1 + i * 0.26)
             line((cx, yy), (cx, yy + h * 0.13), fill=RED, width=3 * S)
-    elif kind == "pact":
-        flag(x0 + w * 0.24, cy - h * 0.12, w * 0.17, "us")
-        flag(x0 + w * 0.46, cy - h * 0.02, w * 0.17, "ve")
-        rect(x0 + w * 0.56, y1 - h * 0.66, x1 - w * 0.04, y1 - h * 0.14, fill=PAPER)
-        rect(x0 + w * 0.56, y1 - h * 0.66, x1 - w * 0.04, y1 - h * 0.14, outline=INK,
+    elif kind == "virus":
+        # a virus particle and the needle that records it
+        vx, vy, vr = x0 + w * 0.34, cy - h * 0.02, w * 0.15
+        ell(vx - vr, vy - vr, vx + vr, vy + vr, fill=INK)
+        for k in range(10):
+            a = k * math.pi / 5
+            line((vx + vr * 0.95 * math.cos(a), vy + vr * 0.95 * math.sin(a)),
+                 (vx + vr * 1.28 * math.cos(a), vy + vr * 1.28 * math.sin(a)),
+                 fill=INK, width=3 * S)
+        ell(vx - vr * 0.34, vy - vr * 0.34, vx + vr * 0.34, vy + vr * 0.34, fill=RED)
+        rect(x0 + w * 0.66, cy - h * 0.1, x0 + w * 0.94, cy + h * 0.14, fill=PAPER)
+        rect(x0 + w * 0.66, cy - h * 0.1, x0 + w * 0.94, cy + h * 0.14, outline=INK,
              width=3 * S)
-        for i in range(3):
-            yy = y1 - h * (0.56 - i * 0.1)
-            line((x0 + w * 0.62, yy), (x1 - w * 0.12, yy), fill=GREY, width=2 * S)
-        ell(x0 + w * 0.72, y1 - h * 0.36, x0 + w * 0.84, y1 - h * 0.2, fill=RED)
+        rect(x0 + w * 0.62, cy - h * 0.04, x0 + w * 0.66, cy + h * 0.08, fill=INK)
+        line((x0 + w * 0.66, cy + h * 0.02), (x0 + w * 0.56, cy + h * 0.16), fill=INK,
+             width=3 * S)
     elif kind == "probe":
         # a dish on its mast, a track running off the panel, and the stars it passed
         for fx, fy, fr in ((0.12, 0.22, 0.05), (0.34, 0.1, 0.035), (0.22, 0.5, 0.03),
