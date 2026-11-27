@@ -6,10 +6,10 @@
 
 One image that sums up Wednesday 18 November 2026: a single dated front page
 with the date across the top, the Shenzhen summit the day before the APEC
-leaders' meeting as the lead, and six picture panels — Brussels' €45bn loan for
+leaders' meeting as the lead, and six picture panels: Brussels' €45bn loan for
 Kyiv, Israel's move into central Gaza, Ethiopian and Eritrean troops massing,
 the US deal signed in Caracas, Voyager 1 passing a light-day, and Bangladesh's
-garment strike — with the peso, Ebola and Kashmir on the foot line. The program
+garment strike, with the peso, Ebola and Kashmir on the foot line. The program
 writes it to `/output/entry.png` with no network, no image service and no
 third-party artwork: the page was drawn from shapes and type by
 `design/make_page.py` while the entry was built, and `main.py` puts those exact
